@@ -1,10 +1,10 @@
 <div class="layout">
   <div class="flex flex--row flex--center-y gap--medium w--full">
     {% if q.image != blank %}
-      <img class="friends-img image-dither" src="{{ q.image }}" alt="{{ q.character }}" style="width: 90px; height: 110px;" />
+      <img class="friends-img image-dither w--[90px] h--[110px] lg:w--[16cqw] lg:h--[70cqh] lg:portrait:w--[30cqw] lg:portrait:h--[55cqh]" src="{{ q.image }}" alt="{{ q.character }}" />
     {% endif %}
     <div class="flex flex--col flex--left grow gap--xsmall">
-      <span class="title title--small lg:title--xlarge" data-clamp="3" data-clamp-lg-portrait="6">“{{ q.quote }}”</span>
+      <span class="title title--small lg:title--xlarge lg:portrait:title--xxlarge" data-clamp="3" data-clamp-lg-portrait="6">“{{ q.quote }}”</span>
       <span class="label label--small lg:label--large">— {{ q.character }}</span>
     </div>
   </div>
