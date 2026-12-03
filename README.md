@@ -13,7 +13,7 @@ A custom [TRMNL](https://usetrmnl.com/) Private Plugin inspired by *The Office* 
   - `half_horizontal.liquid` — Compact horizontal split with 90×110 thumbnail and `data-clamp="3"`.
   - `half_vertical.liquid` — Centered vertical stack with 110×130 portrait and `data-clamp="5"`.
   - `quadrant.liquid` — Compact card with 38×38 avatar and `data-clamp="4"`.
-- **102 Curated Entries:** 17 entries each for Chandler Bing, Joey Tribbiani, Ross Geller, Monica Geller, Rachel Green, and Phoebe Buffay.
+- **60 Curated Quotes:** 10 real show quotes each for Chandler Bing, Joey Tribbiani, Ross Geller, Monica Geller, Rachel Green, and Phoebe Buffay.
 
 ---
 
@@ -22,7 +22,7 @@ A custom [TRMNL](https://usetrmnl.com/) Private Plugin inspired by *The Office* 
 ```text
 trmnl-friends-quotes/
 ├── data/
-│   └── friends_quotes.json       # Quotes & character image URL dataset (102 entries)
+│   └── friends_quotes.json       # Quotes & character image URL dataset (60 entries)
 ├── deploy/
 │   └── .htaccess.example         # Hardened Apache/LiteSpeed config for static hosting
 ├── images/

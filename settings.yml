@@ -8,10 +8,12 @@ polling_url: https://trmnl.example.com/friends_quotes.json
 polling_headers: ''
 polling_body: ''
 refresh_interval: 60
-name: Friends Quotes
+name: F·R·I·E·N·D·S
 custom_fields:
 - keyname: about
   field_type: author_bio
   name: About This Plugin
   description: Displays curated quotes and character portraits from Friends across Full, Half Horizontal, Half Vertical, and Quadrant e-ink layouts.
   category: entertainment
+  github_url: https://github.com/Omarvallenilla/trmnl-friends-quotes
+  learn_more_url: https://github.com/Omarvallenilla/trmnl-friends-quotes

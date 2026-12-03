@@ -1,13 +1,13 @@
 <div class="layout">
-  <div class="friends-row">
+  <div class="flex flex--row lg:portrait:flex--col flex--center-y gap--large w--full">
     {% if q.image != blank %}
-      <img class="friends-img friends-img--full image-dither" src="{{ q.image }}" alt="{{ q.character }}" />
+      <img class="friends-img image-dither w--[30cqw] h--[70cqh] lg:portrait:w--[50cqw] lg:portrait:h--[40cqh]" src="{{ q.image }}" alt="{{ q.character }}" />
     {% endif %}
-    <div class="friends-meta">
-      <span class="title title--large" data-clamp="5">“{{ q.quote }}”</span>
+    <div class="flex flex--col flex--left grow gap--small">
+      <span class="title title--large lg:title--xxlarge" data-clamp="5">“{{ q.quote }}”</span>
       <div>
-        <span class="label label--underline">— {{ q.character }}</span>
-        <div class="description" style="margin-top: 4px;">{{ q.episode }}</div>
+        <span class="label label--underline lg:label--large">— {{ q.character }}</span>
+        <div class="description lg:description--xlarge">{{ q.episode }}</div>
       </div>
     </div>
   </div>
