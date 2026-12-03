@@ -14,5 +14,13 @@ id: 559650
 oauth_enabled: 'false'
 oauth_pkce_enabled: 'no'
 name: Friends Quotes
-description: ''
+description: Best quotes from Central Perk
 refresh_interval: 720
+custom_fields:
+  - keyname: about
+    field_type: author_bio
+    name: About This Plugin
+    category: entertainment,humor
+    description: Displays curated quotes and character portraits from Friends across Full, Half Horizontal, Half Vertical, and Quadrant e-ink layouts.
+    github_url: https://github.com/Omarvallenilla/trmnl-friends-quotes
+    learn_more_url: https://github.com/Omarvallenilla/trmnl-friends-quotes
