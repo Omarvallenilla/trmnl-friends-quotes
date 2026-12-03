@@ -5,17 +5,14 @@ dark_mode: 'no'
 static_data: ''
 polling_verb: get
 framework_version: 3.4.7
-polling_url: https://trmnl.example.com/friends_quotes.json
+serverless_language: ''
+refresh_interval_floor: '720'
+polling_url: https://trmnl.blackcoreit.com/friends_quotes.json
 polling_headers: ''
 polling_body: ''
+id: 559650
+oauth_enabled: 'false'
+oauth_pkce_enabled: 'no'
+name: Friends Quotes
+description: ''
 refresh_interval: 720
-name: F·R·I·E·N·D·S
-description: Best quotes from Central Perk
-custom_fields:
-  - keyname: about
-    field_type: author_bio
-    name: About This Plugin
-    category: entertainment,humor
-    description: Displays curated quotes and character portraits from Friends across Full, Half Horizontal, Half Vertical, and Quadrant e-ink layouts.
-    github_url: https://github.com/Omarvallenilla/trmnl-friends-quotes
-    learn_more_url: https://github.com/Omarvallenilla/trmnl-friends-quotes
