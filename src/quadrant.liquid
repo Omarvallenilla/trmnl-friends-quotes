@@ -1,0 +1,16 @@
+<div class="layout">
+  <div class="friends-col" style="padding: 8px 10px; gap: 6px;">
+    <div style="display: flex; align-items: center; gap: 8px; width: 100%;">
+      {% if q.image != blank %}
+        <img class="friends-img image-dither" src="{{ q.image }}" alt="{{ q.character }}" style="width: 38px; height: 38px; border-radius: 6px;" />
+      {% endif %}
+      <span class="label label--small" style="text-align: left;">{{ q.character }}</span>
+    </div>
+    <span class="title title--small" style="text-align: left;" data-clamp="4">“{{ q.quote }}”</span>
+  </div>
+</div>
+
+<div class="title_bar">
+  <span class="title">F·R·I·E·N·D·S</span>
+  <span class="instance">Central Perk</span>
+</div>

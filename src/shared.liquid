@@ -1,0 +1,63 @@
+{% assign ts = "now" | date: "%s" | plus: 0 %}
+{% assign day = "now" | date: "%j" | plus: 0 %}
+{% assign hour = "now" | date: "%H" | plus: 0 %}
+{% assign h1 = ts | modulo: 997 | times: 31 %}
+{% assign h2 = day | times: 17 %}
+{% assign h3 = hour | times: 13 %}
+{% assign seed = h1 | plus: h2 | plus: h3 %}
+
+{% if quotes.size > 0 %}
+  {% assign index = seed | modulo: quotes.size %}
+  {% assign q = quotes[index] %}
+{% else %}
+  {% assign q = '{"character":"Chandler Bing","quote":"Could I BE wearing any more clothes?","episode":"S03E02 · The One Where No One’s Ready","image":""}' | parse_json %}
+{% endif %}
+
+<style>
+  .friends-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    gap: 18px;
+    padding: 10px 14px;
+    box-sizing: border-box;
+  }
+  .friends-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    gap: 10px;
+    padding: 10px 14px;
+    box-sizing: border-box;
+    text-align: center;
+  }
+  .friends-img {
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #000;
+    filter: grayscale(100%) contrast(125%);
+    flex-shrink: 0;
+  }
+  .friends-img--full {
+    width: 180px;
+    height: 230px;
+  }
+  @media (min-width: 1000px) {
+    .friends-img--full {
+      width: 260px;
+      height: 340px;
+    }
+  }
+  .friends-meta {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+</style>

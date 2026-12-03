@@ -1,0 +1,64 @@
+# 1. Disable directory browsing
+Options -Indexes
+
+# 2. Force access through your dedicated TRMNL subdomain
+RewriteEngine On
+RewriteCond %{HTTP_HOST} !^trmnl\.example\.com$ [NC]
+RewriteRule ^ - [F,L]
+
+# Let static image files pass through cleanly without extra rewrites
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^images/ - [L]
+
+# 3. Block all script execution inside this folder
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .cgi .pl .py .jsp .asp .htm .html
+<FilesMatch "\.(php|phtml|php3|php4|php5|php7|php8|cgi|pl|py|jsp|asp|sh|bash)$">
+  Require all denied
+</FilesMatch>
+
+# 4. Explicitly allow static image files (for TRMNL renderer + browser)
+<FilesMatch "\.(png|jpg|jpeg|webp|svg)$">
+  Require all granted
+</FilesMatch>
+
+# 5. Only allow GET and HEAD requests
+<LimitExcept GET HEAD>
+  Require all denied
+</LimitExcept>
+
+# 6. Restrict JSON polling to TRMNL's IPv4/IPv6 addresses + your own IP
+# Verify current TRMNL IPs at https://trmnl.com/api/ips
+<FilesMatch "\.json$">
+  <RequireAny>
+    # TRMNL IPv4
+    Require ip 157.230.59.36
+    Require ip 176.9.106.45
+    Require ip 178.128.155.118
+    Require ip 178.63.44.53
+    Require ip 78.46.130.97
+    Require ip 78.46.67.98
+    Require ip 88.198.48.93
+
+    # TRMNL IPv6
+    Require ip 2604:a880:400:d1:0:1:705e:1001
+    Require ip 2604:a880:400:d1:0:4:c3a7:8001
+    Require ip 2a01:4f8:120:52b6::2
+    Require ip 2a01:4f8:120:53b5::2
+    Require ip 2a01:4f8:151:5339::2
+    Require ip 2a01:4f8:2210:1cde::2
+    Require ip 2a01:4f8:221:439b::2
+
+    # Optional: Your own IP for browser preview/testing
+    # Require ip YOUR.HOME.IP.ADDRESS
+  </RequireAny>
+</FilesMatch>
+
+# 7. Cache control: no-store for JSON, cache images for 24h
+<IfModule mod_headers.c>
+  <FilesMatch "\.json$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+  </FilesMatch>
+  <FilesMatch "\.(png|jpg|jpeg|webp|svg)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+</IfModule>
